@@ -3,19 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="style.css">
-    <title>My Cool Page Title</title>
+    <title>Function Evaluator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #2ea44f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2c974b;
+        }
+        #output {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
 </head>
 <body>
-<a href="new.html">Second </a>
-    <img src='https://github.com/B-Z-Bahrain/Year7-Example/main/cool%20cat.jpg'>
-    
-    <h1>My Favorite TEacher is Mr. Williams!</h1>
-    <img src="stock-vector-world-teacher-s-day-celebration-happy-teacher-s-day-october-world-teachers-day-celebration-2349409297.jpg" alt ="pic">
-    <p>This is a paragraph of text.<br>I like classes in math!<br>What a good teacher.<br>I am a happy student.<br> Mr. Williams, give me a 9 please.<br> Thanks for your considerations, it is much appreciated!!!!!!!!!!!!!!!!!!!!!</p>
 
+<div class="card">
+    <h2>Input Value</h2>
+    <input type="number" id="userInput" placeholder="Enter x" step="any">
+    <br>
+    <button onclick="evaluatePoly()">Calculate</button>
+    <div id="output"></div>
+</div>
 
-    
+<script>
+    function evaluatePoly() {
+        const x = parseFloat(document.getElementById('userInput').value);
+        const output = document.getElementById('output');
+
+        if (isNaN(x)) {
+            output.textContent = "Please enter a valid number.";
+            return;
+        }
+
+        // --- DEFINE YOUR POLYNOMIAL HERE ---
+        // Example: 3x^3 - 2x^2 + 5x - 7
+        // List coefficients from highest power to lowest: [3, -2, 5, -7]
+        const _0x1a = [3, -2, 5, -7]; 
+
+        // Horner's method evaluates the polynomial without writing out 'x^3', etc.
+        let result = 0;
+        for (let i = 0; i < _0x1a.length; i++) {
+            result = result * x + _0x1a[i];
+        }
+
+        output.textContent = "Result: " + result;
+    }
+</script>
+
 </body>
 </html>
-
